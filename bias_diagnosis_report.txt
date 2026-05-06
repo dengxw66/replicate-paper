@@ -1,0 +1,303 @@
+# Bias Diagnosis Report for Experiment 1 Replication
+
+This report summarizes diagnostic results for explaining why the replication results may differ from the original paper. It focuses on four possible mechanisms: **position/top-result bias**, **cue-triggered persuasion knowledge bias**, **selection bias from strict cleaning**, and **ceiling/floor effect**.
+
+
+# 1. Raw Sample and Cleaning Summary
+
+## 1.1 Sample size under different cleaning rules
+
+| Sample                                       |   N |   Retention_rate_from_raw |   N_no_cue |   N_q_cue |   N_c_cue |
+|:---------------------------------------------|----:|--------------------------:|-----------:|----------:|----------:|
+| Minimal: consent + shopping + scenario       | 115 |                     0.958 |         39 |        37 |        39 |
+| Ad-seen: minimal + noticed ad                | 103 |                     0.858 |         35 |        31 |        37 |
+| Position-correct: ad seen + correct position |  62 |                     0.517 |         22 |        18 |        22 |
+| Strict: position correct + cue correct       |  39 |                     0.325 |         12 |        13 |        14 |
+
+## 1.2 Exclusion / manipulation-check summary
+
+| Check            |   Passed_N |   Failed_N |   Pass_rate |
+|:-----------------|-----------:|-----------:|------------:|
+| consent_ok       |        118 |          2 |       0.983 |
+| shopping_ok      |        120 |          0 |       1     |
+| scenario_ok      |        117 |          3 |       0.975 |
+| noticed_ad       |        107 |         13 |       0.892 |
+| position_correct |         68 |         52 |       0.567 |
+| cue_correct      |         53 |         67 |       0.442 |
+
+## 1.3 Manipulation checks by condition
+
+| condition   |   noticed_ad_mean |   noticed_ad_sum |   noticed_ad_count |   position_correct_mean |   position_correct_sum |   position_correct_count |   cue_correct_mean |   cue_correct_sum |   cue_correct_count |
+|:------------|------------------:|-----------------:|-------------------:|------------------------:|-----------------------:|-------------------------:|-------------------:|------------------:|--------------------:|
+| c_cue       |             0.925 |               37 |                 40 |                   0.55  |                     22 |                       40 |              0.475 |                19 |                  40 |
+| no_cue      |             0.9   |               36 |                 40 |                   0.575 |                     23 |                       40 |              0.325 |                13 |                  40 |
+| q_cue       |             0.85  |               34 |                 40 |                   0.575 |                     23 |                       40 |              0.525 |                21 |                  40 |
+
+# 2. Table 1-like Descriptive Statistics by Cleaning Rule
+
+
+
+## Minimal: consent + shopping + scenario
+
+|                                 | no_cue        | q_cue         | c_cue         |
+|:--------------------------------|:--------------|:--------------|:--------------|
+| N                               | 39            | 37            | 39            |
+| Clicked Sponsored / First Item  | 22/39 (0.564) | 29/37 (0.784) | 28/39 (0.718) |
+| Behavioral Avoidance / Nonclick | 17/39 (0.436) | 8/37 (0.216)  | 11/39 (0.282) |
+| Cognitive Avoidance             | 3.67 (1.71)   | 3.92 (1.86)   | 4.13 (1.73)   |
+| Affective Avoidance             | 3.72 (1.60)   | 4.11 (1.74)   | 4.00 (1.65)   |
+| Click Intention                 | 5.08 (1.46)   | 5.00 (1.37)   | 4.67 (1.51)   |
+| Decision Uncertainty            | 3.58 (1.81)   | 3.68 (1.66)   | 3.63 (1.46)   |
+| Perceived Product Quality       | 5.02 (1.41)   | 4.69 (1.39)   | 4.66 (1.35)   |
+| E-commerce Familiarity          | 4.51 (0.82)   | 4.19 (1.05)   | 4.26 (1.04)   |
+| Shopping Frequency              | 3.77 (0.93)   | 3.81 (0.81)   | 3.69 (1.00)   |
+| Age                             | 27.82 (6.41)  | 29.30 (7.92)  | 30.72 (8.31)  |
+
+## Ad-seen: minimal + noticed ad
+
+|                                 | no_cue        | q_cue         | c_cue         |
+|:--------------------------------|:--------------|:--------------|:--------------|
+| N                               | 35            | 31            | 37            |
+| Clicked Sponsored / First Item  | 21/35 (0.600) | 25/31 (0.806) | 26/37 (0.703) |
+| Behavioral Avoidance / Nonclick | 14/35 (0.400) | 6/31 (0.194)  | 11/37 (0.297) |
+| Cognitive Avoidance             | 3.76 (1.77)   | 3.76 (1.93)   | 4.14 (1.78)   |
+| Affective Avoidance             | 3.76 (1.68)   | 4.02 (1.83)   | 4.00 (1.69)   |
+| Click Intention                 | 5.09 (1.50)   | 5.06 (1.36)   | 4.73 (1.52)   |
+| Decision Uncertainty            | 3.59 (1.88)   | 3.66 (1.78)   | 3.62 (1.50)   |
+| Perceived Product Quality       | 5.14 (1.44)   | 4.91 (1.32)   | 4.68 (1.38)   |
+| E-commerce Familiarity          | 4.46 (0.85)   | 4.13 (1.09)   | 4.30 (1.00)   |
+| Shopping Frequency              | 3.71 (0.93)   | 3.81 (0.79)   | 3.68 (1.00)   |
+| Age                             | 28.14 (6.55)  | 28.87 (7.49)  | 30.97 (8.19)  |
+
+## Position-correct: ad seen + correct position
+
+|                                 | no_cue        | q_cue         | c_cue         |
+|:--------------------------------|:--------------|:--------------|:--------------|
+| N                               | 22            | 18            | 22            |
+| Clicked Sponsored / First Item  | 16/22 (0.727) | 14/18 (0.778) | 18/22 (0.818) |
+| Behavioral Avoidance / Nonclick | 6/22 (0.273)  | 4/18 (0.222)  | 4/22 (0.182)  |
+| Cognitive Avoidance             | 3.39 (1.77)   | 3.47 (1.94)   | 3.98 (2.04)   |
+| Affective Avoidance             | 3.16 (1.74)   | 3.64 (1.97)   | 3.91 (2.09)   |
+| Click Intention                 | 5.64 (1.22)   | 5.67 (0.97)   | 5.14 (1.28)   |
+| Decision Uncertainty            | 3.16 (1.83)   | 3.22 (1.87)   | 3.30 (1.63)   |
+| Perceived Product Quality       | 5.32 (1.38)   | 5.35 (0.88)   | 5.03 (1.34)   |
+| E-commerce Familiarity          | 4.68 (0.48)   | 4.39 (0.98)   | 4.64 (0.49)   |
+| Shopping Frequency              | 3.64 (0.90)   | 3.83 (0.71)   | 3.73 (0.83)   |
+| Age                             | 27.68 (5.63)  | 28.11 (7.17)  | 30.64 (8.60)  |
+
+## Strict: position correct + cue correct
+
+|                                 | no_cue       | q_cue         | c_cue         |
+|:--------------------------------|:-------------|:--------------|:--------------|
+| N                               | 12           | 13            | 14            |
+| Clicked Sponsored / First Item  | 9/12 (0.750) | 10/13 (0.769) | 12/14 (0.857) |
+| Behavioral Avoidance / Nonclick | 3/12 (0.250) | 3/13 (0.231)  | 2/14 (0.143)  |
+| Cognitive Avoidance             | 2.92 (1.82)  | 3.62 (1.77)   | 3.93 (2.10)   |
+| Affective Avoidance             | 2.38 (1.55)  | 3.58 (1.90)   | 3.68 (2.29)   |
+| Click Intention                 | 6.08 (0.79)  | 5.85 (0.90)   | 5.14 (1.41)   |
+| Decision Uncertainty            | 2.33 (1.66)  | 3.42 (1.77)   | 2.75 (1.41)   |
+| Perceived Product Quality       | 5.92 (1.16)  | 5.49 (0.82)   | 5.02 (1.57)   |
+| E-commerce Familiarity          | 4.83 (0.39)  | 4.23 (1.09)   | 4.64 (0.50)   |
+| Shopping Frequency              | 3.50 (0.90)  | 3.69 (0.75)   | 3.71 (0.83)   |
+| Age                             | 28.58 (5.79) | 27.38 (8.36)  | 28.79 (6.35)  |
+
+# 3. Table 2-like Regression / ANCOVA Results by Cleaning Rule
+
+
+
+## Minimal: consent + shopping + scenario
+
+| DV                   | Model      | Type_III_SS   | df    | F     |     p | Q_cue_coef   | Q_cue_p   | C_cue_coef   | C_cue_p   | Cue         | B      | SE    | Wald   |
+|:---------------------|:-----------|:--------------|:------|:------|------:|:-------------|:----------|:-------------|:----------|:------------|:-------|:------|:-------|
+| cognitive_avoidance  | ANCOVA/OLS | 5.327         | 2.000 | 0.855 | 0.428 | -0.189       | 0.643     |              |           | nan         |        |       |        |
+| affective_avoidance  | ANCOVA/OLS | 2.032         | 2.000 | 0.372 | 0.69  | 0.156        | 0.684     |              |           | nan         |        |       |        |
+| behavioral_avoidance | Logit      |               |       |       | 0.047 |              |           |              |           | q_cue_dummy | -1.041 | 0.524 | 3.952  |
+| behavioral_avoidance | Logit      |               |       |       | 0.188 |              |           |              |           | c_cue_dummy | -0.648 | 0.492 | 1.734  |
+
+## Ad-seen: minimal + noticed ad
+
+| DV                   | Model      | Type_III_SS   | df    | F     |     p | Q_cue_coef   | Q_cue_p   | C_cue_coef   | C_cue_p   | Cue         | B      | SE    | Wald   |
+|:---------------------|:-----------|:--------------|:------|:------|------:|:-------------|:----------|:-------------|:----------|:------------|:-------|:------|:-------|
+| cognitive_avoidance  | ANCOVA/OLS | 3.578         | 2.000 | 0.542 | 0.583 | -0.327       | 0.467     |              |           | nan         |        |       |        |
+| affective_avoidance  | ANCOVA/OLS | 0.849         | 2.000 | 0.143 | 0.867 | 0.091        | 0.832     |              |           | nan         |        |       |        |
+| behavioral_avoidance | Logit      |               |       |       | 0.077 |              |           |              |           | q_cue_dummy | -1.039 | 0.587 | 3.137  |
+| behavioral_avoidance | Logit      |               |       |       | 0.49  |              |           |              |           | c_cue_dummy | -0.353 | 0.511 | 0.477  |
+
+## Position-correct: ad seen + correct position
+
+| DV                   | Model      | Type_III_SS   | df    | F     |     p | Q_cue_coef   | Q_cue_p   | C_cue_coef   | C_cue_p   | Cue         | B      | SE    | Wald   |
+|:---------------------|:-----------|:--------------|:------|:------|------:|:-------------|:----------|:-------------|:----------|:------------|:-------|:------|:-------|
+| cognitive_avoidance  | ANCOVA/OLS | 3.524         | 2.000 | 0.471 | 0.627 | -0.372       | 0.555     |              |           | nan         |        |       |        |
+| affective_avoidance  | ANCOVA/OLS | 4.681         | 2.000 | 0.629 | 0.537 | -0.084       | 0.894     |              |           | nan         |        |       |        |
+| behavioral_avoidance | Logit      |               |       |       | 0.998 |              |           |              |           | q_cue_dummy | 0.002  | 0.778 | 0.000  |
+| behavioral_avoidance | Logit      |               |       |       | 0.666 |              |           |              |           | c_cue_dummy | -0.328 | 0.760 | 0.186  |
+
+## Strict: position correct + cue correct
+
+| DV                   | Model      | Type_III_SS   | df    | F     |     p | Q_cue_coef   | Q_cue_p   | C_cue_coef   | C_cue_p   | Cue         | B      | SE    | Wald   |
+|:---------------------|:-----------|:--------------|:------|:------|------:|:-------------|:----------|:-------------|:----------|:------------|:-------|:------|:-------|
+| cognitive_avoidance  | ANCOVA/OLS | 8.609         | 2.000 | 1.188 | 0.317 | -0.021       | 0.978     |              |           | nan         |        |       |        |
+| affective_avoidance  | ANCOVA/OLS | 17.102        | 2.000 | 2.261 | 0.12  | 0.176        | 0.821     |              |           | nan         |        |       |        |
+| behavioral_avoidance | Logit      |               |       |       | 0.81  |              |           |              |           | q_cue_dummy | 0.242  | 1.010 | 0.058  |
+| behavioral_avoidance | Logit      |               |       |       | 0.625 |              |           |              |           | c_cue_dummy | -0.513 | 1.050 | 0.238  |
+
+# 4. Position Bias / Top-result Bias Diagnostics
+
+This section tests whether users tended to click the first/sponsored item regardless of cues. A high no-cue clicked-first rate suggests position bias and makes it hard for informational cues to further increase clicking.
+
+| Sample                                       | Condition   |   Clicked_first_k |   N |   Click_first_rate |   Binom_p_vs_0.5_greater |
+|:---------------------------------------------|:------------|------------------:|----:|-------------------:|-------------------------:|
+| Minimal: consent + shopping + scenario       | no_cue      |                22 |  39 |              0.564 |                    0.261 |
+| Minimal: consent + shopping + scenario       | q_cue       |                29 |  37 |              0.784 |                    0     |
+| Minimal: consent + shopping + scenario       | c_cue       |                28 |  39 |              0.718 |                    0.005 |
+| Ad-seen: minimal + noticed ad                | no_cue      |                21 |  35 |              0.6   |                    0.155 |
+| Ad-seen: minimal + noticed ad                | q_cue       |                25 |  31 |              0.806 |                    0     |
+| Ad-seen: minimal + noticed ad                | c_cue       |                26 |  37 |              0.703 |                    0.01  |
+| Position-correct: ad seen + correct position | no_cue      |                16 |  22 |              0.727 |                    0.026 |
+| Position-correct: ad seen + correct position | q_cue       |                14 |  18 |              0.778 |                    0.015 |
+| Position-correct: ad seen + correct position | c_cue       |                18 |  22 |              0.818 |                    0.002 |
+| Strict: position correct + cue correct       | no_cue      |                 9 |  12 |              0.75  |                    0.073 |
+| Strict: position correct + cue correct       | q_cue       |                10 |  13 |              0.769 |                    0.046 |
+| Strict: position correct + cue correct       | c_cue       |                12 |  14 |              0.857 |                    0.006 |
+
+# 5. Cue-triggered Persuasion Knowledge Bias Diagnostics
+
+This section tests whether rating cues increased avoidance or reduced product evaluation. A positive coefficient of `rating_present` on avoidance suggests that cues may have made the result look more like advertising/persuasion rather than trustworthy information.
+
+| DV                        |   B_rating_present |   p_rating_present | B_rating_x_noticed   | p_rating_x_noticed   |    R2 | Sample                                       |
+|:--------------------------|-------------------:|-------------------:|:---------------------|:---------------------|------:|:---------------------------------------------|
+| cognitive_avoidance       |              1.932 |              0.08  |                      |                      | 0.06  | Minimal: consent + shopping + scenario       |
+| affective_avoidance       |              0.909 |              0.379 |                      |                      | 0.051 | Minimal: consent + shopping + scenario       |
+| click_intention           |             -0.237 |              0.781 |                      |                      | 0.155 | Minimal: consent + shopping + scenario       |
+| perceived_product_quality |              0.222 |              0.773 |                      |                      | 0.24  | Minimal: consent + shopping + scenario       |
+| decision_uncertainty      |              0.373 |              0.719 |                      |                      | 0.025 | Minimal: consent + shopping + scenario       |
+| cognitive_avoidance       |              0.143 |              0.458 |                      |                      | 0.042 | Ad-seen: minimal + noticed ad                |
+| affective_avoidance       |              0.089 |              0.623 |                      |                      | 0.041 | Ad-seen: minimal + noticed ad                |
+| click_intention           |             -0.029 |              0.846 |                      |                      | 0.141 | Ad-seen: minimal + noticed ad                |
+| perceived_product_quality |             -0.086 |              0.513 |                      |                      | 0.229 | Ad-seen: minimal + noticed ad                |
+| decision_uncertainty      |              0.025 |              0.892 |                      |                      | 0.023 | Ad-seen: minimal + noticed ad                |
+| cognitive_avoidance       |              0.201 |              0.443 |                      |                      | 0.048 | Position-correct: ad seen + correct position |
+| affective_avoidance       |              0.291 |              0.266 |                      |                      | 0.082 | Position-correct: ad seen + correct position |
+| click_intention           |             -0.106 |              0.52  |                      |                      | 0.031 | Position-correct: ad seen + correct position |
+| perceived_product_quality |             -0.045 |              0.792 |                      |                      | 0.038 | Position-correct: ad seen + correct position |
+| decision_uncertainty      |              0.02  |              0.934 |                      |                      | 0.014 | Position-correct: ad seen + correct position |
+| cognitive_avoidance       |              0.529 |              0.127 |                      |                      | 0.135 | Strict: position correct + cue correct       |
+| affective_avoidance       |              0.741 |              0.039 |                      |                      | 0.175 | Strict: position correct + cue correct       |
+| click_intention           |             -0.298 |              0.159 |                      |                      | 0.082 | Strict: position correct + cue correct       |
+| perceived_product_quality |             -0.301 |              0.2   |                      |                      | 0.075 | Strict: position correct + cue correct       |
+| decision_uncertainty      |              0.377 |              0.22  |                      |                      | 0.058 | Strict: position correct + cue correct       |
+
+# 6. Cue Recognition Effects within Rating Groups
+
+This section checks, only among Q-cue and C-cue groups, whether correctly recognizing the cue is associated with more avoidance or better product evaluation.
+
+| Sample                                       | DV                        | B_cue_correct   | p_cue_correct   |    R2 |   N |
+|:---------------------------------------------|:--------------------------|:----------------|:----------------|------:|----:|
+| Minimal: consent + shopping + scenario       | cognitive_avoidance       |                 |                 | 0.093 |  76 |
+| Minimal: consent + shopping + scenario       | affective_avoidance       |                 |                 | 0.096 |  76 |
+| Minimal: consent + shopping + scenario       | click_intention           |                 |                 | 0.289 |  76 |
+| Minimal: consent + shopping + scenario       | perceived_product_quality |                 |                 | 0.258 |  76 |
+| Minimal: consent + shopping + scenario       | decision_uncertainty      |                 |                 | 0.122 |  76 |
+| Ad-seen: minimal + noticed ad                | cognitive_avoidance       |                 |                 | 0.129 |  68 |
+| Ad-seen: minimal + noticed ad                | affective_avoidance       |                 |                 | 0.118 |  68 |
+| Ad-seen: minimal + noticed ad                | click_intention           |                 |                 | 0.267 |  68 |
+| Ad-seen: minimal + noticed ad                | perceived_product_quality |                 |                 | 0.262 |  68 |
+| Ad-seen: minimal + noticed ad                | decision_uncertainty      |                 |                 | 0.117 |  68 |
+| Position-correct: ad seen + correct position | cognitive_avoidance       |                 |                 | 0.116 |  40 |
+| Position-correct: ad seen + correct position | affective_avoidance       |                 |                 | 0.168 |  40 |
+| Position-correct: ad seen + correct position | click_intention           |                 |                 | 0.08  |  40 |
+| Position-correct: ad seen + correct position | perceived_product_quality |                 |                 | 0.041 |  40 |
+| Position-correct: ad seen + correct position | decision_uncertainty      |                 |                 | 0.061 |  40 |
+| Strict: position correct + cue correct       | cognitive_avoidance       |                 |                 | 0.134 |  27 |
+| Strict: position correct + cue correct       | affective_avoidance       |                 |                 | 0.154 |  27 |
+| Strict: position correct + cue correct       | click_intention           |                 |                 | 0.134 |  27 |
+| Strict: position correct + cue correct       | perceived_product_quality |                 |                 | 0.056 |  27 |
+| Strict: position correct + cue correct       | decision_uncertainty      |                 |                 | 0.085 |  27 |
+
+# 7. Internalization Test
+
+This section tests whether cues increased perceived product quality. For a successful replication of the Q-cue mechanism, Q-cue should positively predict perceived product quality.
+
+| Sample                                       | DV                        |   Condition_F |   Condition_p |   Q_cue_coef |   Q_cue_p | C_cue_coef   | C_cue_p   |    R2 |   N |
+|:---------------------------------------------|:--------------------------|--------------:|--------------:|-------------:|----------:|:-------------|:----------|------:|----:|
+| Minimal: consent + shopping + scenario       | perceived_product_quality |         0.266 |         0.767 |        0.095 |     0.752 |              |           | 0.167 | 115 |
+| Ad-seen: minimal + noticed ad                | perceived_product_quality |         1.008 |         0.369 |        0.384 |     0.211 |              |           | 0.242 | 103 |
+| Position-correct: ad seen + correct position | perceived_product_quality |         0.557 |         0.576 |        0.414 |     0.311 |              |           | 0.055 |  62 |
+| Strict: position correct + cue correct       | perceived_product_quality |         1.443 |         0.251 |        0.546 |     0.288 |              |           | 0.107 |  39 |
+
+# 8. Ceiling / Floor Effect Diagnostics in No-cue Group
+
+This section tests whether the no-cue group already had high product quality perception, high click intention, and high clicked-first rate. If so, there is little room for cues to improve processing.
+
+| Sample                                       | Variable                  |   Mean | SD    |   N |   Test_value | t      |     p | Interpretation_hint                          |
+|:---------------------------------------------|:--------------------------|-------:|:------|----:|-------------:|:-------|------:|:---------------------------------------------|
+| Minimal: consent + shopping + scenario       | perceived_product_quality |  5.017 | 1.414 |  39 |          4   | 4.492  | 0     | High baseline if mean > 4                    |
+| Minimal: consent + shopping + scenario       | click_intention           |  5.077 | 1.458 |  39 |          4   | 4.613  | 0     | High baseline if mean > 4                    |
+| Minimal: consent + shopping + scenario       | cognitive_avoidance       |  3.667 | 1.714 |  39 |          4   | -1.214 | 0.232 | Low suspicion if mean < 4                    |
+| Minimal: consent + shopping + scenario       | affective_avoidance       |  3.718 | 1.597 |  39 |          4   | -1.103 | 0.277 | Low suspicion if mean < 4                    |
+| Minimal: consent + shopping + scenario       | decision_uncertainty      |  3.577 | 1.812 |  39 |          4   | -1.458 | 0.153 | Low suspicion if mean < 4                    |
+| Minimal: consent + shopping + scenario       | clicked_sponsored         |  0.564 |       |  39 |          0.5 |        | 0.261 | Position/top-result bias if click rate > 0.5 |
+| Ad-seen: minimal + noticed ad                | perceived_product_quality |  5.143 | 1.440 |  35 |          4   | 4.695  | 0     | High baseline if mean > 4                    |
+| Ad-seen: minimal + noticed ad                | click_intention           |  5.086 | 1.502 |  35 |          4   | 4.275  | 0     | High baseline if mean > 4                    |
+| Ad-seen: minimal + noticed ad                | cognitive_avoidance       |  3.757 | 1.767 |  35 |          4   | -0.813 | 0.422 | Low suspicion if mean < 4                    |
+| Ad-seen: minimal + noticed ad                | affective_avoidance       |  3.757 | 1.678 |  35 |          4   | -0.856 | 0.398 | Low suspicion if mean < 4                    |
+| Ad-seen: minimal + noticed ad                | decision_uncertainty      |  3.586 | 1.877 |  35 |          4   | -1.306 | 0.2   | Low suspicion if mean < 4                    |
+| Ad-seen: minimal + noticed ad                | clicked_sponsored         |  0.6   |       |  35 |          0.5 |        | 0.155 | Position/top-result bias if click rate > 0.5 |
+| Position-correct: ad seen + correct position | perceived_product_quality |  5.318 | 1.382 |  22 |          4   | 4.474  | 0     | High baseline if mean > 4                    |
+| Position-correct: ad seen + correct position | click_intention           |  5.636 | 1.217 |  22 |          4   | 6.308  | 0     | High baseline if mean > 4                    |
+| Position-correct: ad seen + correct position | cognitive_avoidance       |  3.386 | 1.772 |  22 |          4   | -1.624 | 0.119 | Low suspicion if mean < 4                    |
+| Position-correct: ad seen + correct position | affective_avoidance       |  3.159 | 1.742 |  22 |          4   | -2.265 | 0.034 | Low suspicion if mean < 4                    |
+| Position-correct: ad seen + correct position | decision_uncertainty      |  3.159 | 1.835 |  22 |          4   | -2.150 | 0.043 | Low suspicion if mean < 4                    |
+| Position-correct: ad seen + correct position | clicked_sponsored         |  0.727 |       |  22 |          0.5 |        | 0.026 | Position/top-result bias if click rate > 0.5 |
+| Strict: position correct + cue correct       | perceived_product_quality |  5.917 | 1.156 |  12 |          4   | 5.745  | 0     | High baseline if mean > 4                    |
+| Strict: position correct + cue correct       | click_intention           |  6.083 | 0.793 |  12 |          4   | 9.101  | 0     | High baseline if mean > 4                    |
+| Strict: position correct + cue correct       | cognitive_avoidance       |  2.917 | 1.820 |  12 |          4   | -2.063 | 0.064 | Low suspicion if mean < 4                    |
+| Strict: position correct + cue correct       | affective_avoidance       |  2.375 | 1.554 |  12 |          4   | -3.622 | 0.004 | Low suspicion if mean < 4                    |
+| Strict: position correct + cue correct       | decision_uncertainty      |  2.333 | 1.656 |  12 |          4   | -3.486 | 0.005 | Low suspicion if mean < 4                    |
+| Strict: position correct + cue correct       | clicked_sponsored         |  0.75  |       |  12 |          0.5 |        | 0.073 | Position/top-result bias if click rate > 0.5 |
+
+# 9. Selection Bias Diagnostics
+
+This section compares minimal and strict samples. Large changes from minimal to strict suggest that manipulation-check filtering may have selected a special subgroup of highly attentive or ad-sensitive users.
+
+| Metric                                         |   Value |
+|:-----------------------------------------------|--------:|
+| N_minimal                                      | 115     |
+| N_strict                                       |  39     |
+| Strict_retention_from_minimal                  |   0.339 |
+| clicked_sponsored_mean_minimal                 |   0.687 |
+| clicked_sponsored_mean_strict                  |   0.795 |
+| clicked_sponsored_strict_minus_minimal         |   0.108 |
+| behavioral_avoidance_mean_minimal              |   0.313 |
+| behavioral_avoidance_mean_strict               |   0.205 |
+| behavioral_avoidance_strict_minus_minimal      |  -0.108 |
+| cognitive_avoidance_mean_minimal               |   3.904 |
+| cognitive_avoidance_mean_strict                |   3.513 |
+| cognitive_avoidance_strict_minus_minimal       |  -0.392 |
+| affective_avoidance_mean_minimal               |   3.939 |
+| affective_avoidance_mean_strict                |   3.244 |
+| affective_avoidance_strict_minus_minimal       |  -0.696 |
+| click_intention_mean_minimal                   |   4.913 |
+| click_intention_mean_strict                    |   5.667 |
+| click_intention_strict_minus_minimal           |   0.754 |
+| perceived_product_quality_mean_minimal         |   4.791 |
+| perceived_product_quality_mean_strict          |   5.453 |
+| perceived_product_quality_strict_minus_minimal |   0.662 |
+| decision_uncertainty_mean_minimal              |   3.626 |
+| decision_uncertainty_mean_strict               |   2.846 |
+| decision_uncertainty_strict_minus_minimal      |  -0.78  |
+
+# 10. Automated Diagnosis Summary
+
+- **Position/top-result bias not strongly indicated by no-cue click rate.** Clicked-first rate = 0.564, p vs 0.5 = 0.261.
+- **Cue-triggered persuasion knowledge bias possible.** rating_present → affective_avoidance has B = 0.909, p = 0.379. Positive direction means ratings may make the sponsored result feel more promotional.
+- **Internalization likely failed or was weak.** Q-cue → perceived product quality has B = 0.095, p = 0.752. The product-quality cue did not clearly increase perceived product quality.
+- **Selection bias from strict manipulation checks likely.** Strict sample N = 39, minimal sample N = 115, retention = 0.339. Strict filtering may retain only highly attentive or ad-sensitive users.
+- **Ceiling/floor effect is not strongly indicated by this rule.** No-cue quality = 5.017, click intention = 5.077, behavioral avoidance = 0.436.
+
+
+
+# 11. Recommended Interpretation Template
+
+
+Based on the diagnostic tables, the replication may differ from the original experiment because the questionnaire did not fully reproduce the original suspicion-triggering SSR context. If the no-cue group already shows high clicked-first rate, high click intention, and high perceived product quality, then the experiment likely encouraged a position/top-result bias and suffered from ceiling/floor effects. If rating cues positively predict cognitive or affective avoidance, then the cues may have triggered persuasion knowledge bias rather than cue internalization. If strict cleaning retains only a small fraction of the original sample and changes the results substantially, then the final estimates are vulnerable to selection bias. Therefore, the replication may not be testing the original path of informational cues reducing suspicion; instead, it may be testing how position advantage, ad recognition, and cue salience jointly shape users' reactions to the sponsored result.
